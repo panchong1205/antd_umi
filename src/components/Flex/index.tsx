@@ -1,24 +1,24 @@
 /**created by panchong in 2024/2/4**/
-import {ReactNode} from "react";
+import {ReactNode, FC} from "react";
 import './index.less';
 
 interface FlexProps {
-  children: ReactNode | null | string | number | undefined;
   /**
    * 布局排列方向 可输入row column
    */
-  direction?: string;
+  direction?: 'row' | 'column';
   /**
    * 水平对齐方式 start  center  end  between around
    */
-  justify?: string;
+  justify?: 'start' | 'center' | 'end' | 'between' | 'around';
   /**
-   *  垂直对齐方式 top middle bottom
+   *  垂直对齐方式 top middle bottom stretch
    */
-  align?: string;
+  align?: 'top' | 'middle' | 'bottom' | 'stretch';
   className?: string;
   id?: string;
   wrap?: boolean;
+  children: ReactNode | null | string | number | undefined;
 }
 const Flex = (props: FlexProps) => {
   const {
@@ -38,3 +38,13 @@ const Flex = (props: FlexProps) => {
   </div>)
 };
 export default Flex;
+
+export const FlexAutoSize = (props: FlexProps) => {
+  const {
+    children = null,
+    className = ''
+  } = props;
+  return (
+    <div className={`flex_item_auto_size ${className}`}>{children}</div>
+  )
+}

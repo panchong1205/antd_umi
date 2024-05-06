@@ -16,6 +16,7 @@ yarn-error.log
 
 /coverage
 .idea
+.husky
 yarn.lock
 package-lock.json
 *bak
