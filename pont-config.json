@@ -1,0 +1,9 @@
+{
+  "originUrl": "",
+  "templatePath": "./pontTemplate",
+  "outDir": "./src/services",
+  "mocks": {
+    "enable": false
+  },
+  "templateType": "fetch"
+}
