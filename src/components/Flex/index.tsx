@@ -18,6 +18,7 @@ interface FlexProps {
   className?: string;
   id?: string;
   wrap?: boolean;
+  gap?: string | number;
   children: ReactNode | null | string | number | undefined;
   [property: string]: any;
 }
@@ -30,12 +31,17 @@ const Flex = (props: FlexProps) => {
     justify = 'start',
     align = 'middle',
     wrap = true,
+    gap = 0,
     ...rest
   } = props;
   return (<div
     className={`${className} flex_${direction}_${justify} flex_vertical_${align} ${!wrap ? 'flex_nowrap' : ''}`}
     id={id}
     {...rest}
+    style={{
+      ...rest.style,
+      gap,
+    }}
   >
     {children}
   </div>)
