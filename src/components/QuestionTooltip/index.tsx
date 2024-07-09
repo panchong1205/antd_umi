@@ -4,15 +4,19 @@ import { Tooltip } from 'antd';
 import type { TooltipProps} from 'antd';
 
 const Index = (props: TooltipProps) => {
-  const { title, placement } = props;
+  const { title,
+    placement = 'top',
+    children = null,
+    trigger = null,
+  } = props;
   return (
-    <Tooltip
+    !!title ? <Tooltip
       placement={placement}
       title={title}
-      trigger="hover"
+      trigger={trigger || "hover"}
     >
-      <QuestionCircleOutlined />
-    </Tooltip>
+      { children || <QuestionCircleOutlined />}
+    </Tooltip> : <></>
   )
 };
 export default Index;

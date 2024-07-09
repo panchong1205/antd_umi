@@ -27,7 +27,7 @@ const Index = (WrapCom: any) => {
         //       //html页面生成的canvas在pdf中图片的宽高
         //       let imgWidth = PDFFile.A4[0]-60; //减去边距宽度
         const imgWidth = pdf.internal.pageSize.getWidth();
-        let imgHeight =  imgWidth / (element?.offsetWidth / element?.offsetHeight);;
+        let imgHeight =  imgWidth / (element?.offsetWidth / element?.offsetHeight);
         const imgData = canvas.toDataURL('image/png', 2.0);
         pdf.addImage(
           imgData,

@@ -71,7 +71,7 @@ export const errorConfig: RequestConfig = {
         // 没有权限时 跳转首页刷新页面
         message.error(data?.message || '该用户没有请求权限');
         setTimeout(() => {
-          window.location.href = '/'
+          // window.location.href = '/'
         }, 500);
         return Promise.reject();
       }
@@ -79,7 +79,7 @@ export const errorConfig: RequestConfig = {
         // 登陆已过期失效 自动跳转回登陆页面
         message.error(data?.message || '登陆已过期');
         localStorage.clear();
-        history.replace('/login');
+        // history.replace('/login');
         return Promise.reject();
       }
       if (data?.code === 'SUCCESS') {

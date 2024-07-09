@@ -1,5 +1,5 @@
 {
-  "originUrl": "",
+  "originUrl": "http://192.168.121.153:81/api/benefit/v2/api-docs",
   "templatePath": "./pontTemplate",
   "outDir": "./src/services",
   "mocks": {

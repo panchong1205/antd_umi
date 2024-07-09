@@ -1,9 +1,9 @@
 // https://umijs.org/config/
 import { defineConfig } from '@umijs/max';
-import { join } from 'path';
 import defaultSettings from './defaultSettings';
 import proxy from './proxy';
 import routes from './routes';
+import UglifyJsPlugin from 'uglifyjs-webpack-plugin';
 
 const { REACT_APP_ENV = 'dev' } = process.env;
 
@@ -76,7 +76,7 @@ export default defineConfig({
    * @name layout 插件
    * @doc https://umijs.org/docs/max/layout-menu
    */
-  title: 'Ant Design Pro',
+  title: '',
   layout: {
     locale: false,
     ...defaultSettings,
@@ -99,7 +99,7 @@ export default defineConfig({
     default: 'zh-CN',
     antd: true,
     // default true, when it is true, will use `navigator.language` overwrite default
-    baseNavigator: true,
+    baseNavigator: false,
   },
   /**
    * @name antd 插件
@@ -126,6 +126,8 @@ export default defineConfig({
   headScripts: [
     // 解决首次加载时白屏的问题
     { src: '/scripts/loading.js', async: true },
+    // 加载腾讯验证码文件
+    { src: 'https://turing.captcha.qcloud.com/TCaptcha.js', async: true },
   ],
   //================ pro 插件配置 =================
   presets: ['umi-presets-pro'],
@@ -134,20 +136,28 @@ export default defineConfig({
    * @description 基于 openapi 的规范生成serve 和mock，能减少很多样板代码
    * @doc https://pro.ant.design/zh-cn/docs/openapi/
    */
-  openAPI: [
-    {
-      requestLibPath: "import { request } from '@umijs/max'",
-      // 或者使用在线的版本
-      // schemaPath: "https://gw.alipayobjects.com/os/antfincdn/M%24jrzTTYJN/oneapi.json"
-      schemaPath: join(__dirname, 'oneapi.json'),
-      mock: false,
-    },
-    {
-      requestLibPath: "import { request } from '@umijs/max'",
-      schemaPath: 'https://gw.alipayobjects.com/os/antfincdn/CA1dOm%2631B/openapi.json',
-      projectName: 'swagger',
-    },
-  ],
+  openAPI: [],
+  chainWebpack: (config, { webpack }) => {
+    if (process.env.NODE_ENV !== 'production') {
+      return;
+    }
+    config.plugin('uglifyjs-webpack-plugin').use(UglifyJsPlugin).tap(arg => [
+      {
+        ...arg,
+        uglifyOptions: {
+          warnings: process.env.NODE_ENV !== 'production', // 屏蔽控制台的警告信息 旧版本的插件需要把属性放在这
+          output: {
+            comments: process.env.NODE_ENV !== 'production', // 删除注释
+          },
+          compress: {
+            // warnings: process.env.NODE_ENV !== 'production', // 屏蔽控制台的警告信息 较新版本的插件需要把属性放在这
+            drop_debugger: process.env.NODE_ENV === 'production',
+            drop_console: process.env.NODE_ENV === 'production', //不打印log
+          }
+        },
+      }
+    ])
+  },
   mfsu: {
     strategy: 'normal',
   },

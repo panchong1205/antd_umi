@@ -4,11 +4,11 @@ import type { RunTimeLayoutConfig } from '@umijs/max';
 import { history, Link } from '@umijs/max';
 import defaultSettings from '../config/defaultSettings';
 import { errorConfig } from './requestErrorConfig';
-import { currentUser as queryCurrentUser } from '@/services/ant-design-pro/api';
 import { Footer } from '@/components';
-import React from 'react';
+import React, { Suspense } from 'react';
+import logoIcon from '@/assets/logo.png';
 const isDev = process.env.NODE_ENV === 'development';
-const loginPath = '/user/login';
+const loginPath = '/login';
 
 /**
  * @see  https://umijs.org/zh-CN/plugins/plugin-initial-state
@@ -21,12 +21,10 @@ export async function getInitialState(): Promise<{
 }> {
   const fetchUserInfo = async () => {
     try {
-      const msg = await queryCurrentUser({
-        skipErrorHandler: true,
-      });
+      const msg = await Promise.resolve();
       return msg.data;
     } catch (error) {
-      history.push(loginPath);
+      // history.push(loginPath);
     }
     return undefined;
   };
@@ -49,6 +47,8 @@ export async function getInitialState(): Promise<{
 // ProLayout 支持的api https://procomponents.ant.design/components/layout
 export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) => {
   return {
+    title: '本系统的名称',
+    logo: logoIcon,
     actionsRender: () => [],
     avatarProps: {
       src: initialState?.currentUser?.avatar,
@@ -60,15 +60,13 @@ export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) =
         </div>;
       },
     },
-    waterMarkProps: {
-      content: initialState?.currentUser?.name,
-    },
-    footerRender: () => <Footer />,
+    waterMarkProps: false,
+    footerRender: false,
     onPageChange: () => {
       const { location } = history;
       // 如果没有登录，重定向到 login
-      if (!initialState?.currentUser && location.pathname !== loginPath) {
-        history.push(loginPath);
+      if ((!initialState?.currentUser || !localStorage.getItem('token')) && location.pathname !== loginPath) {
+        // history.push(loginPath);
       }
     },
     links: [],
@@ -77,12 +75,8 @@ export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) =
     // unAccessible: <div>unAccessible</div>,
     // 增加一个 loading 的状态
     childrenRender: (children) => {
-      if (initialState?.loading) return <PageLoading />;
-      return (
-        <>
-          {children}
-        </>
-      );
+      // if (initialState?.loading) return <PageLoading />;
+      return children;
     },
     ...initialState?.settings,
   };

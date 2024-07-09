@@ -2,15 +2,10 @@ import React, { useEffect, Suspense, useState, useSyncExternalStore } from 'reac
 import { PageContainer, PageLoading } from '@ant-design/pro-components';
 import type { PageContainerProps } from '@ant-design/pro-components';
 import type { BreadcrumbItemProps } from 'antd';
-import useManageRoutes from '@/hooks/useManageRoutes';
+import { Spin } from 'antd';
 const CustomPageContainer = (props: PageContainerProps) => {
-  const manageRoutes = useManageRoutes();
-  console.log(manageRoutes)
-  const { title = '' } = props;
-  const breadcrumbItems: BreadcrumbItemProps[] = manageRoutes.map(item => ({
-    path: item.pathname,
-    name: item.title,
-  }));
+  const { title = '', loading = false } = props;
+  const breadcrumbItems: BreadcrumbItemProps[] = [];
 
   return (<Suspense fallback={<PageLoading />}>
     <PageContainer
@@ -19,7 +14,9 @@ const CustomPageContainer = (props: PageContainerProps) => {
         items: breadcrumbItems,
       }}
     >
-      {props.children}
+      <Spin spinning={loading}>
+        {props.children}
+      </Spin>
     </PageContainer>
   </Suspense>);
 }

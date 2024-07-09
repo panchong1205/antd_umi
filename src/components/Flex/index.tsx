@@ -19,6 +19,7 @@ interface FlexProps {
   id?: string;
   wrap?: boolean;
   children: ReactNode | null | string | number | undefined;
+  [property: string]: any;
 }
 const Flex = (props: FlexProps) => {
   const {
@@ -29,10 +30,12 @@ const Flex = (props: FlexProps) => {
     justify = 'start',
     align = 'middle',
     wrap = true,
+    ...rest
   } = props;
   return (<div
     className={`${className} flex_${direction}_${justify} flex_vertical_${align} ${!wrap ? 'flex_nowrap' : ''}`}
     id={id}
+    {...rest}
   >
     {children}
   </div>)
@@ -42,9 +45,10 @@ export default Flex;
 export const FlexAutoSize = (props: FlexProps) => {
   const {
     children = null,
-    className = ''
+    className = '',
+    ...rest
   } = props;
   return (
-    <div className={`flex_item_auto_size ${className}`}>{children}</div>
+    <div className={`flex_item_auto_size ${className}`} {...rest}>{children}</div>
   )
 }

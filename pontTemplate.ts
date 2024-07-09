@@ -5,6 +5,7 @@ export default class MyGenerator extends CodeGenerator {
   getInterfaceContent(inter: Interface) {
     const method = inter.method.toUpperCase();
     const paramsCode = inter.getParamsCode();
+    const bodyParamsCode = inter.getBodyParamsCode() || 'any';
     const relativePath = this.usingMultipleOrigins ? '../../../' : '../../';
     const requestParams = inter.getRequestParams(this.surrounding);
     let path = inter.path;
@@ -23,12 +24,14 @@ export default class MyGenerator extends CodeGenerator {
 
       export ${paramsCode};
 
+
       export const init = ${inter.response.initialValue};
 
-      export function request(params?:any={}, options?:any={} ) {
+      export function request(params?:Params={}, body?: ${bodyParamsCode} = {},  options?:any={} ) {
         return Request( ${path}, {
                 method: "${method}",
-                data: params,
+                data: body,
+                params,
                 ...options
             });
       }`;
@@ -45,7 +48,7 @@ export default class MyGenerator extends CodeGenerator {
 
     export const init = ${inter.response.initialValue};
 
-    export function request(params?:any={}, options?:any={} ) {
+    export function request(params?:Params={}, options?:any={} ) {
       return Request( ${path}, {
               method: "${method}",
               params,

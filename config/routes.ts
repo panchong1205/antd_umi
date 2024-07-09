@@ -12,63 +12,52 @@
  */
 export default [
   {
-    path: '/user',
+    path: '/export',
+    name:  '导出组件',
+    routes: [
+      {
+        path: '/export/excel',
+        name: '导出excel文件',
+        component: '@/pages/Export/Excel',
+      },
+      {
+        path: '/export/pdf',
+        name: '导出pdf文件',
+        component: '',
+      },
+    ],
+  },
+  {
+    path: '/table',
+    name:  '表格组件',
+    routes: [
+      {
+        path: '/table/default',
+        name: '展示表格',
+        component: '',
+      },
+      {
+        path: '/table/editable',
+        name: '可编辑表格',
+        component: '',
+      },
+    ],
+  },
+  {
+    path: '/form',
+    name:  '表单组件',
+  },
+  {
+    path: '/login',
     layout: false,
-    routes: [
-      {
-        name: '登录',
-        path: '/user/login',
-        component: './User/Login',
-      },
-    ],
-  },
-  {
-    path: '/welcome',
-    name: '欢迎',
-    icon: 'smile',
-    component: './Welcome',
-  },
-  {
-    path: '/admin',
-    name: '嵌套路由',
-    icon: 'crown',
-    access: 'canAdmin',
-    component: './Admin',
-    routes: [
-      {
-        path: '/admin',
-        redirect: '/admin/admin1',
-      },
-      {
-        path: '/admin/admin1/detail/:id',
-        exact: true,
-        name: '第一个详情',
-        hideInMenu: true,
-        component: './Admin1Detail',
-      },
-      {
-        path: '/admin/admin1',
-        exact: true,
-        name: '第一个',
-        component: './Admin1',
-      },
-      {
-        path: '/admin/admin2',
-        exact: true,
-        name: '第二个',
-        component: './Admin2',
-      },
-    ],
-  },
-  {
-    name: '表格',
-    icon: 'table',
-    path: '/list',
-    component: './TableList',
+    hideInMenu: true,
+    component: './Login',
   },
   {
     path: '/',
-    redirect: '/welcome',
+    layout: false,
+    hideInMenu: true,
+    component: './Index',
   },
   {
     path: '*',
