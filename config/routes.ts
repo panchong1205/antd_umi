@@ -23,7 +23,7 @@ export default [
       {
         path: '/export/pdf',
         name: '导出pdf文件',
-        component: '',
+        component: '@/pages/Export/Pdf',
       },
     ],
   },

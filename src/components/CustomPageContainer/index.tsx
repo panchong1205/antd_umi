@@ -14,7 +14,7 @@ const CustomPageContainer = (props: PageContainerProps) => {
         items: breadcrumbItems,
       }}
     >
-      <Spin spinning={loading}>
+      <Spin spinning={!!loading}>
         {props.children}
       </Spin>
     </PageContainer>
