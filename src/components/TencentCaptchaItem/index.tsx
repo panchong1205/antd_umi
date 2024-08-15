@@ -60,7 +60,7 @@ const Index = (WrapCom: any) => {
 }
 const TencentCaptchaItem = (props: TencentCaptchaItemProps) => {
   return (<div {...props}>
-    {props.children || <div />}
+    {props.children ? props.children : <div/> }
   </div>)
 };
 export default Index(TencentCaptchaItem);

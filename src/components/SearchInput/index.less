@@ -1,0 +1,45 @@
+.webSearchInputBox{
+  width: 25vw;
+  height: 1.67vw;
+  padding: 0;
+  background-color: rgba(32, 148, 250, 0.05);
+  border: 1px solid rgba(32, 148, 250, 0.15);
+  input, button{
+    border: none!important;
+    background: none;
+    outline: none!important;
+  }
+  input{
+    width: 100%;
+    height: 100%;
+    line-height: 1.67vw;
+    font-size: 0.73vw;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0 0.6vw;
+  }
+  button{
+    width: 2vw;
+    height: 100%;
+  }
+}
+.webSearchDropdown{
+  .ant-dropdown-menu{
+    border-radius: 0;
+    background-color: #021127;
+    .ant-dropdown-menu-item{
+      color: rgba(255,255,255,0.65);
+      font-size: 0.73vw;
+      line-height: 1.67vw;
+    }
+    .ant-dropdown-menu-item-active{
+      background-color: rgba(32, 148, 250, 0.1);
+      color: #ffffff;
+    }
+    .ant-dropdown-menu-item-disabled{
+      color: rgba(255,255,255,0.65);
+      &:hover{
+        background-color: rgba(32, 148, 250, 0.1);
+      }
+    }
+  }
+}

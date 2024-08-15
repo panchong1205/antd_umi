@@ -34,7 +34,7 @@ interface excelColumns {
   renderText?: (text?: any, record?: any, index?: number) => void;
 }
 const Index = (WrapCom: any) => {
-  return forwardRef((props: exportPropsType, ref:Ref) => {
+  return forwardRef((props: exportPropsType, ref:Ref<any>) => {
     const { columns, fileName, dataSource = [], afterExport, request } = props;
     const [workBook, setWorkBook] = useState(null);
     const renderSheet = (dataList) => {
