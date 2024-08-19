@@ -48,7 +48,7 @@ const Index = (WrapCom: any) => {
           if (item?.children?.length > 0) {
             getColumns(item.children);
           } else {
-            let columnItem = {
+            let columnItem: excelColumns = {
               header: '',
               key: item.dataIndex || '',
               style: {
@@ -59,7 +59,6 @@ const Index = (WrapCom: any) => {
                 }
               },
               onCell: (r, i) => item?.onCell?.(r, i),
-              // renderText: (t, r, i) => item?.renderText?.(t, r, i) || item?.render?.(t, r, i) || '',
             };
             if (item?.renderText !== undefined || item?.render !== undefined) {
               columnItem = {
@@ -208,15 +207,16 @@ const Index = (WrapCom: any) => {
     })
     return (
       <WrapCom
-        {...props}
         onClick={onExport}
-      />
+      >
+        {props.children}
+      </WrapCom>
     )
   })
 }
-const CustomExportExcel = (props: exportPropsType) => {
-  return (<span {...props}>
+const CustomExportExcel = (props: { children?: ReactNode; onClick?:() => void}) => {
+  return (<div onClick={props.onClick}>
     {props.children || <div />}
-  </span>)
+  </div>)
 };
 export default Index(CustomExportExcel);

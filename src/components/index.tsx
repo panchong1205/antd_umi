@@ -2,6 +2,7 @@ import ConvertToPdf from './ConvertToPdf';
 import CustomExportExcel from './CustomExportExcel';
 import CustomFormCaptcha from './CustomFormCaptcha';
 import CustomPageContainer from './CustomPageContainer';
+import CustomModal from './CustomModal/Modal';
 import Flex from './Flex';
 import Footer from './Footer';
 import HeaderDropdown from './HeaderDropdown';
@@ -17,4 +18,5 @@ export {
   HeaderDropdown,
   QuestionTooltip,
   TencentCaptchaItem,
+  CustomModal,
 }

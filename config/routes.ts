@@ -12,19 +12,25 @@
  */
 export default [
   {
-    path: '/export',
-    name:  '导出组件',
+    path: '/components',
+    name:  '各种小组件',
     routes: [
       {
-        path: '/export/excel',
+        path: '/components/export/excel',
         name: '导出excel文件',
-        component: '@/pages/Export/Excel',
+        component: '@/pages/SmallComponent/Excel',
       },
       {
-        path: '/export/pdf',
+        path: '/components/export/pdf',
         name: '导出pdf文件',
-        component: '@/pages/Export/Pdf',
+        component: '@/pages/SmallComponent/Pdf',
       },
+      {
+        path: '/components/button/modal',
+        name: '按钮和Modal组合',
+        component: '@/pages/SmallComponent/Modal',
+      },
+
     ],
   },
   {

@@ -1,6 +1,7 @@
 import React, {ReactNode, useEffect} from 'react';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import {prop} from "@umijs/utils/compiled/cheerio/lib/api/attributes";
 
 interface CovertToPdfProps{
   container: string; // 传入要转换的容器classname或者id
@@ -73,13 +74,14 @@ const Index = (WrapCom: any) => {
     }
     return (
       <WrapCom
-        {...props}
         onClick={handleCovert}
-      />
+      >{props.children}</WrapCom>
     )
   }
 }
-const ConvertButton = (props: CovertToPdfProps) => {
-  return <span {...props}>{props.children}</span>;
+const ConvertButton = (props: { children?: ReactNode; onClick?:() => void}) => {
+  return (<div onClick={props.onClick}>
+    {props.children || <div />}
+  </div>)
 }
 export default Index(ConvertButton);
