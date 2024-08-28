@@ -3,6 +3,8 @@ import {
   CustomModal,
 } from '@/components';
 import { Button } from 'antd';
+import { Flex, FlexAutoSize } from 'pc1205_packages';
+
 
 export default () => {
   return (
@@ -12,6 +14,10 @@ export default () => {
       >
         <Button>打开弹窗</Button>
       </CustomModal>
+      <Flex direction="row" justify="around" align="middle" gap={10}>
+        <Button>eee</Button>
+        <Button>eeedddd</Button>
+      </Flex>
     </CustomPageContainer>
   )
 }

@@ -1,13 +1,13 @@
 import {
   CustomPageContainer,
-  CustomExportExcel,
 } from '@/components';
+import { ExportExcel } from 'pc1205_packages';
 import { Table, Button } from 'antd';
 
 const Index = () => {
   return (
     <CustomPageContainer title="前端导出excel表格文件">
-      <CustomExportExcel
+      <ExportExcel
         columns={[
           {
             title: '列1',
@@ -72,7 +72,7 @@ const Index = () => {
         fileName="导出的文件名"
       >
         <Button>导出</Button>
-      </CustomExportExcel>
+      </ExportExcel>
       <Table
         columns={[
           {
