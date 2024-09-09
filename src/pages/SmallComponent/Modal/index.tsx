@@ -3,21 +3,33 @@ import {
   CustomModal,
 } from '@/components';
 import { Button } from 'antd';
-import { Flex, FlexAutoSize } from 'pc1205_packages';
+import { useState, useEffect } from 'react';
+import {  Flex, ShotScreen } from 'pc1205_packages';
+
 
 
 export default () => {
+  const [img, setImg] = useState('');
+  useEffect(() => {
+  }, []);
   return (
     <CustomPageContainer title="按钮及modal结合">
-      <CustomModal
-        modalChildren={<div>弹窗内展示的内容body</div>}
-      >
-        <Button>打开弹窗</Button>
-      </CustomModal>
-      <Flex direction="row" justify="around" align="middle" gap={10}>
-        <Button>eee</Button>
-        <Button>eeedddd</Button>
+      <Flex gap={10}>
+        <CustomModal
+          modalChildren={<div>弹窗内展示的内容body</div>}
+        >
+          <Button>打开弹窗</Button>
+        </CustomModal>
+        <ShotScreen onGetShot={(s) => {
+          setImg(s);
+        }}>
+          <Button>截屏</Button>
+        </ShotScreen>
       </Flex>
+
+
+      <img src={img} alt=""/>
+
     </CustomPageContainer>
   )
 }

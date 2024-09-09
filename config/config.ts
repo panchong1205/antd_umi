@@ -3,7 +3,6 @@ import { defineConfig } from '@umijs/max';
 import defaultSettings from './defaultSettings';
 import proxy from './proxy';
 import routes from './routes';
-import UglifyJsPlugin from 'uglifyjs-webpack-plugin';
 import postcsspxtoviewport from 'postcss-px-to-viewport-8-plugin';
 
 const { REACT_APP_ENV = 'dev' } = process.env;
@@ -127,6 +126,8 @@ export default defineConfig({
   headScripts: [
     // 解决首次加载时白屏的问题
     { src: '/scripts/loading.js', async: true },
+    { src: '/lib/jquery.js', async: true },
+    { src: '/lib/mathquill.js', async: true },
     // 加载腾讯验证码文件
     { src: 'https://turing.captcha.qcloud.com/TCaptcha.js', async: true },
   ],
@@ -142,72 +143,51 @@ export default defineConfig({
    * styled-components-px2vw 处理styled-components中的样式px2vw
    *
    */
-  extraBabelPlugins: [
-    // [
-    //   'styled-components-px2vw',
-    //   {
-    //     unitToConvert: 'px', // 需要转换的单位，默认为"px"
-    //     viewportWidth: 1920, // 设计稿的视口宽度
-    //     unitPrecision: 2, // 单位转换后保留的精度
-    //     propList: ['*'], // 能转化为vw的属性列表
-    //     viewportUnit: 'vw', // 希望使用的视口单位
-    //     fontViewportUnit: 'vw', // 字体使用的视口单位
-    //     selectorBlackList: [], // 需要忽略的CSS选择器，不会转为视口单位，使用原有的px等单位。
-    //     minPixelValue: 1, // 设置最小的转换数值，如果为1的话，只有大于1的值会被转换
-    //     mediaQuery: true, // 媒体查询里的单位是否需要转换单位
-    //     replace: true, //  是否直接更换属性值，而不添加备用属性
-    //     // exclude: [], // 忽略某些文件夹下的文件或特定文件，例如 'node_modules' 下的文件
-    //     include: [/src\/pages\/Screen/, /src\/components\/Screen/], // 仅限这个路径下被转换
-    //     landscape: false, // 是否添加根据 landscapeWidth 生成的媒体查询条件 @media (orientation: landscape)
-    //     landscapeUnit: 'vw', // 横屏时使用的单位
-    //     // landscapeWidth: 667 // 横屏时使用的视口宽度
-    //   },
-    // ],
-  ],
+  // extraBabelPlugins: [
+  //   [
+  //     'styled-components-px2vw',
+  //     {
+  //       unitToConvert: 'px', // 需要转换的单位，默认为"px"
+  //       viewportWidth: 1920, // 设计稿的视口宽度
+  //       unitPrecision: 2, // 单位转换后保留的精度
+  //       propList: ['*'], // 能转化为vw的属性列表
+  //       viewportUnit: 'vw', // 希望使用的视口单位
+  //       fontViewportUnit: 'vw', // 字体使用的视口单位
+  //       selectorBlackList: [], // 需要忽略的CSS选择器，不会转为视口单位，使用原有的px等单位。
+  //       minPixelValue: 1, // 设置最小的转换数值，如果为1的话，只有大于1的值会被转换
+  //       mediaQuery: true, // 媒体查询里的单位是否需要转换单位
+  //       replace: true, //  是否直接更换属性值，而不添加备用属性
+  //       // exclude: [], // 忽略某些文件夹下的文件或特定文件，例如 'node_modules' 下的文件
+  //       include: [/src\/pages\/Screen/, /src\/components\/Screen/], // 仅限这个路径下被转换
+  //       landscape: false, // 是否添加根据 landscapeWidth 生成的媒体查询条件 @media (orientation: landscape)
+  //       landscapeUnit: 'vw', // 横屏时使用的单位
+  //       // landscapeWidth: 667 // 横屏时使用的视口宽度
+  //     },
+  //   ],
+  // ],
   /**
    * postcsspxtoviewport 处理.less,.css中的样式px2vw
    *
    */
-  extraPostCSSPlugins: [
-    // postcsspxtoviewport({
-    //   unitToConvert: 'px', // 需要转换的单位，默认为"px"
-    //   viewportWidth: 1920, // 设计稿的视口宽度
-    //   unitPrecision: 2, // 单位转换后保留的精度
-    //   propList: ['*'], // 能转化为vw的属性列表
-    //   viewportUnit: 'vw', // 希望使用的视口单位
-    //   fontViewportUnit: 'vw', // 字体使用的视口单位
-    //   selectorBlackList: [], // 需要忽略的CSS选择器，不会转为视口单位，使用原有的px等单位。
-    //   minPixelValue: 1, // 设置最小的转换数值，如果为1的话，只有大于1的值会被转换
-    //   mediaQuery: true, // 媒体查询里的单位是否需要转换单位
-    //   replace: true, //  是否直接更换属性值，而不添加备用属性
-    //   // exclude: [], // 忽略某些文件夹下的文件或特定文件，例如 'node_modules' 下的文件
-    //   include: [/src\/pages\/Screen/, /src\/components\/Screen/], // 仅限这个路径下被转换
-    //   landscape: false, // 是否添加根据 landscapeWidth 生成的媒体查询条件 @media (orientation: landscape)
-    //   landscapeUnit: 'vw', // 横屏时使用的单位
-    //   // landscapeWidth: 667 // 横屏时使用的视口宽度
-    // }),
-  ],
-  chainWebpack: (config, { webpack }) => {
-    if (process.env.NODE_ENV !== 'production') {
-      return;
-    }
-    config.plugin('uglifyjs-webpack-plugin').use(UglifyJsPlugin).tap(arg => [
-      {
-        ...arg,
-        uglifyOptions: {
-          warnings: process.env.NODE_ENV !== 'production', // 屏蔽控制台的警告信息 旧版本的插件需要把属性放在这
-          output: {
-            comments: process.env.NODE_ENV !== 'production', // 删除注释
-          },
-          compress: {
-            // warnings: process.env.NODE_ENV !== 'production', // 屏蔽控制台的警告信息 较新版本的插件需要把属性放在这
-            drop_debugger: process.env.NODE_ENV === 'production',
-            drop_console: process.env.NODE_ENV === 'production', //不打印log
-          }
-        },
-      }
-    ])
-  },
+  // extraPostCSSPlugins: [
+  //   postcsspxtoviewport({
+  //     unitToConvert: 'px', // 需要转换的单位，默认为"px"
+  //     viewportWidth: 1920, // 设计稿的视口宽度
+  //     unitPrecision: 2, // 单位转换后保留的精度
+  //     propList: ['*'], // 能转化为vw的属性列表
+  //     viewportUnit: 'vw', // 希望使用的视口单位
+  //     fontViewportUnit: 'vw', // 字体使用的视口单位
+  //     selectorBlackList: [], // 需要忽略的CSS选择器，不会转为视口单位，使用原有的px等单位。
+  //     minPixelValue: 1, // 设置最小的转换数值，如果为1的话，只有大于1的值会被转换
+  //     mediaQuery: true, // 媒体查询里的单位是否需要转换单位
+  //     replace: true, //  是否直接更换属性值，而不添加备用属性
+  //     // exclude: [], // 忽略某些文件夹下的文件或特定文件，例如 'node_modules' 下的文件
+  //     include: [/src\/pages\/Screen/, /src\/components\/Screen/], // 仅限这个路径下被转换
+  //     landscape: false, // 是否添加根据 landscapeWidth 生成的媒体查询条件 @media (orientation: landscape)
+  //     landscapeUnit: 'vw', // 横屏时使用的单位
+  //     // landscapeWidth: 667 // 横屏时使用的视口宽度
+  //   }),
+  // ],
   mfsu: {
     strategy: 'normal',
   },

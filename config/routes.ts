@@ -30,6 +30,11 @@ export default [
         name: '按钮和Modal组合',
         component: '@/pages/SmallComponent/Modal',
       },
+      {
+        path: '/components/formula/editor',
+        name: '公式编辑器',
+        component: '@/pages/SmallComponent/FormulaEditor',
+      },
 
     ],
   },
