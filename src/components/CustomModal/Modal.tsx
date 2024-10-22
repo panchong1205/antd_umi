@@ -3,6 +3,7 @@ import React, { useState, ReactNode} from "react";
 
 export type customModalProps = ModalProps & {
   modalChildren: ReactNode | any;
+  children: ReactNode | any;
   onClick?: () => void;
 }
 const Index = (WrapCom: any) => {

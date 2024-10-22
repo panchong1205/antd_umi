@@ -1,7 +1,7 @@
 import {
   CustomPageContainer,
 } from '@/components';
-import { ExportExcel } from 'pc1205_packages';
+import { ExportExcel } from 'library_pc';
 import { Table, Button } from 'antd';
 
 const Index = () => {

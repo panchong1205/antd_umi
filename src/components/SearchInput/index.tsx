@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { CloseCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Flex, FlexAutoSize } from 'pc1205_packages';
+import { Flex, FlexAutoSize } from 'library_pc';
 import './index.less';
 import { waitTimeToDo } from '@/utils/waitTimeToDo';
 

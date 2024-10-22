@@ -2,9 +2,10 @@ import {
   CustomPageContainer,
   CustomModal,
 } from '@/components';
-import { Button } from 'antd';
+import { Button, Upload } from 'antd';
 import { useState, useEffect } from 'react';
-import {  Flex, ShotScreen } from 'pc1205_packages';
+import {  Flex, ShotScreen } from 'library_pc';
+
 
 
 
@@ -25,8 +26,16 @@ export default () => {
         }}>
           <Button>截屏</Button>
         </ShotScreen>
+        <Upload
+          multiple={true}
+          beforeUpload={(file, fileList) => {
+            console.log(fileList)
+            return true
+          }}
+        >
+          <Button>上传文件</Button>
+        </Upload>
       </Flex>
-
 
       <img src={img} alt=""/>
 

@@ -126,8 +126,6 @@ export default defineConfig({
   headScripts: [
     // 解决首次加载时白屏的问题
     { src: '/scripts/loading.js', async: true },
-    { src: '/lib/jquery.js', async: true },
-    { src: '/lib/mathquill.js', async: true },
     // 加载腾讯验证码文件
     { src: 'https://turing.captcha.qcloud.com/TCaptcha.js', async: true },
   ],

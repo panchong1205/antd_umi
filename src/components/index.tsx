@@ -7,7 +7,6 @@ import Footer from './Footer';
 import HeaderDropdown from './HeaderDropdown';
 import QuestionTooltip from './QuestionTooltip';
 import TencentCaptchaItem from './TencentCaptchaItem';
-import Formula from './Formula';
 export {
   ConvertToPdf,
   CustomFormCaptcha,
@@ -18,5 +17,4 @@ export {
   QuestionTooltip,
   TencentCaptchaItem,
   CustomModal,
-  Formula,
 }

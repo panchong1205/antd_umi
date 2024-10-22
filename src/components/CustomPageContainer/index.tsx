@@ -3,8 +3,8 @@ import { PageContainer, PageLoading } from '@ant-design/pro-components';
 import type { PageContainerProps } from '@ant-design/pro-components';
 import type { BreadcrumbItemProps } from 'antd';
 import { Spin } from 'antd';
-const CustomPageContainer = (props: PageContainerProps) => {
-  const { title = '', loading = false } = props;
+const CustomPageContainer = (props: PageContainerProps & { id?: string}) => {
+  const { title = '', loading = false, id = '' } = props;
   const breadcrumbItems: BreadcrumbItemProps[] = [];
 
   return (<Suspense fallback={<PageLoading />}>
@@ -13,6 +13,7 @@ const CustomPageContainer = (props: PageContainerProps) => {
       breadcrumb={{
         items: breadcrumbItems,
       }}
+      id={id}
     >
       <Spin spinning={!!loading}>
         {props.children}
