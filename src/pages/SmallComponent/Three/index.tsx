@@ -1,44 +1,49 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { Radio } from 'antd';
 import {
   CustomPageContainer,
 } from '@/components';
-import * as THREE from 'three';
-import WebGL from 'three/examples/jsm/capabilities/WebGL.js';
 import './index.less';
+import checkWebGL from "./checkWebGL";
+import Start from './Start';
+import DrawLine from './DrawLine';
+import Text from './Text';
 export default () => {
+  const [type, setType] = useState('');
+  const typeList = [
+    {
+      label: '起步',
+      component: () => <Start />,
+    },
+    {
+      label: '划线',
+      component: () => <DrawLine />,
+    },
+    {
+      label: '文字',
+      component: () => <Text />,
+    },
+
+  ];
   useEffect(() => {
-    if (WebGL.isWebGL2Available()) {
-      const scene = new THREE.Scene(); // 建立场景
-      const dom = document.getElementById('threeBody');
-      if (dom) {
-        const camera = new THREE.PerspectiveCamera(75, dom?.clientWidth / dom?.clientHeight, 1, 2000); // 建立相机
-        const renderer = new THREE.WebGLRenderer(); // 建立渲染器
-        renderer.setSize(dom?.clientWidth, dom?.clientHeight)
-        dom.appendChild(renderer.domElement);
-        camera.position.z = 3;
-
-        const geometry = new THREE.BoxGeometry( 1, 1, 1 );
-        const material = new THREE.MeshBasicMaterial( { color: 0x108ff9, wireframe: true } );
-        const cube = new THREE.Mesh( geometry, material );
-        scene.add( cube );
-
-        function animate() {
-          requestAnimationFrame( animate );
-          cube.rotation.x += 0.01;
-          cube.rotation.y += 0.01;
-          renderer.render( scene, camera );
-        }
-        animate();
-      }
-
-    } else {
-      const warning = WebGL.getWebGL2ErrorMessage();
-      document.getElementById('threeBody')?.appendChild(warning)
-    }
+    checkWebGL().then(() => {
+      setType(typeList[0]?.label);
+    })
   }, []);
+  const showComponent = useMemo(() => {
+    if (!!type) {
+      return typeList?.find(item => item.label === type)?.component?.() || <></>;
+    }
+    return <></>;
+  }, [type]);
   return (
     <CustomPageContainer title="Three.js学习" >
-      <div id="threeBody"></div>
+      <Radio.Group value={type} buttonStyle="solid" onChange={e => setType(e.target.value)}>
+        {
+          typeList.map((item, index) => (<Radio.Button key={item.label} value={item.label}>{item.label}</Radio.Button>))
+        }
+      </Radio.Group>
+      {showComponent}
     </CustomPageContainer>
   )
 }

@@ -8,6 +8,8 @@ import postcsspxtoviewport from 'postcss-px-to-viewport-8-plugin';
 const { REACT_APP_ENV = 'dev' } = process.env;
 
 export default defineConfig({
+  // base: '/web/',
+  // publicPath: '/web/',
   /**
    * @name 开启 hash 模式
    * @description 让 build 之后的产物包含 hash 后缀。通常用于增量发布和避免浏览器加载缓存。
@@ -186,9 +188,9 @@ export default defineConfig({
   //     // landscapeWidth: 667 // 横屏时使用的视口宽度
   //   }),
   // ],
-  mfsu: {
-    strategy: 'normal',
-  },
+  // mfsu: {
+  //   strategy: 'normal',
+  // },
   esbuildMinifyIIFE: true,
   requestRecord: {},
 });
