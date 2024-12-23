@@ -16,7 +16,21 @@ export default defineConfig({
    * @doc https://umijs.org/docs/api/config#hash
    */
   hash: true,
-
+  history: {
+    type: 'hash',
+  },
+  /**
+   * 代码分割处理
+   * */
+  codeSplitting: {
+    jsStrategy: 'granularChunks',
+  },
+  jsMinifier: 'esbuild',
+  jsMinifierOptions: {
+    minifyWhitespace: true,
+    minifyIdentifiers: true,
+    minifySyntax: true,
+  },
   /**
    * @name 兼容性设置
    * @description 设置 ie11 不一定完美兼容，需要检查自己使用的所有依赖

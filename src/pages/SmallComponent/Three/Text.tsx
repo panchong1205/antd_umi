@@ -50,8 +50,8 @@ export default () => {
           bevelSize: 0.5,
           bevelSegments: 8,
         } );
-        const textColor = new THREE.Color( '#108ff9' );
-        const materials =  new THREE.MeshStandardMaterial( { color: textColor } );
+        const textColor = new THREE.Color( 'hotpink' );
+        const materials =  new THREE.MeshBasicMaterial( { color: textColor } );
         const text = new THREE.Mesh(geometry, materials);
         text.position.set(-100, 0, 0);
         scene.add(text);

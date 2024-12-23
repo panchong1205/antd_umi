@@ -8,6 +8,8 @@ import checkWebGL from "./checkWebGL";
 import Start from './Start';
 import DrawLine from './DrawLine';
 import Text from './Text';
+import Animation from './Animation';
+import Study from './BiliCourse';
 export default () => {
   const [type, setType] = useState('');
   const typeList = [
@@ -23,6 +25,14 @@ export default () => {
       label: '文字',
       component: () => <Text />,
     },
+    {
+      label: '动画',
+      component: () => <Animation />,
+    },
+    {
+      label: 'bili',
+      component: () => <Study />,
+    }
 
   ];
   useEffect(() => {
