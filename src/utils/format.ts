@@ -23,3 +23,35 @@ export const formatNum = (num: number | string | undefined | null, digit?: numbe
   }
   return Number(num)?.toFixed?.(digit)
 };
+
+export function formatNumber(num: number | string): string {
+  // 将数字处理成带k、w字符串
+  const n = Number(num);
+  if (isNaN(n) || n === 0) return '0';
+  if (n >= 1e8) {
+    return (n / 1e8).toFixed(1).replace(/\.0$/, '') + '亿';
+  }
+  if (n >= 1e4) {
+    return (n / 1e4).toFixed(1).replace(/\.0$/, '') + 'w';
+  }
+  if (n >= 1e3) {
+    return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+  }
+  return n.toString();
+}
+export function formatTimeAgo(time: string | number | Date): string {
+  // 将时间处理成 几分钟前几天前等
+  const now = Date.now();
+  const date = typeof time === 'number'
+    ? time
+    : typeof time === 'string'
+      ? new Date(time).getTime()
+      : time.getTime();
+  const diff = Math.floor((now - date) / 1000); // 秒差
+
+  if (diff < 60) return "刚刚";
+  if (diff < 3600) return `${Math.floor(diff / 60)}分钟前`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`;
+  if (diff < 604800) return `${Math.floor(diff / 86400)}天前`; // 7天内
+  return new Date(date).toLocaleDateString(); // 超过7天返回日期
+}
