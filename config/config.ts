@@ -16,6 +16,8 @@ export default defineConfig({
    * @doc https://umijs.org/docs/api/config#hash
    */
   hash: true,
+  // 新增：将输出目录改为 build（默认 dist）
+  outputPath: 'build',
   history: {
     type: 'hash',
   },
