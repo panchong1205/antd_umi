@@ -58,6 +58,11 @@ export default [
     name:  '表单组件',
   },
   {
+    path: '/ai-chat',
+    name: 'AIChat',
+    component: './AIChat',
+  },
+  {
     path: '/login',
     layout: false,
     hideInMenu: true,
